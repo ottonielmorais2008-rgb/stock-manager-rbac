@@ -48,11 +48,11 @@ export function ProductTable({ products, isOwner, onEdit, onDelete }: Props) {
                     </td>
                     {isOwner && (
                       <td className="actions">
-                        <button type="button" className="button small secondary" onClick={() => onEdit(p)}>
-                          Edit<span className="visually-hidden"> {p.name}</span>
+                        <button type="button" className="button small secondary" onClick={() => onEdit(p)} aria-label={`Edit ${p.name}`}>
+                          Edit
                         </button>
-                        <button type="button" className="button small danger" onClick={() => onDelete(p)}>
-                          Delete<span className="visually-hidden"> {p.name}</span>
+                        <button type="button" className="button small danger" onClick={() => onDelete(p)} aria-label={`Delete ${p.name}`}>
+                          Delete
                         </button>
                       </td>
                     )}
