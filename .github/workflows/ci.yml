@@ -40,3 +40,30 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  rls:
+    name: RLS integration tests (live Supabase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: rls-live-project
+      cancel-in-progress: false
+    env:
+      # Public values only (the publishable key is shipped to every browser anyway).
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run RLS tests against the demo project
+        run: npm run test:rls
