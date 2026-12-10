@@ -87,7 +87,7 @@ The RLS tests prove that:
 
 CI runs lint, typecheck, unit tests and the build, plus the RLS tests against the demo project. The RLS tests add two `correction` movements (+1 and −1) per run, which the nightly reset clears.
 
-**Accessibility:** jsdom cannot compute colours, so colour contrast is excluded from the Vitest axe checks and is checked in a real browser instead.
+**Accessibility:** jsdom cannot compute colours, so colour contrast is excluded from the Vitest axe checks. The live site was also checked in headless Chrome with axe-core (WCAG 2.1 A/AA and best practices, colour contrast included) on the sign-in page and on the owner and staff dashboards after signing in with the demo accounts: 0 violations on each page.
 
 **Not yet tested:**
 
