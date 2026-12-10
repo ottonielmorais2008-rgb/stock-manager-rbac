@@ -102,7 +102,7 @@ export function createSupabaseApi(client: SupabaseClient): StockApi {
       const rows = check(
         await client.from("products").select("id, sku, name, category, unit, quantity, low_stock_threshold, updated_at").order("name").returns<ProductRow[]>(),
       );
-      return rows.map((r) => ({
+      return (rows ?? []).map((r) => ({
         id: r.id,
         sku: r.sku,
         name: r.name,
@@ -123,7 +123,7 @@ export function createSupabaseApi(client: SupabaseClient): StockApi {
           .limit(limit)
           .returns<MovementRow[]>(),
       );
-      return rows.map((r) => ({
+      return (rows ?? []).map((r) => ({
         id: r.id,
         productId: r.product_id,
         productSku: r.product_sku,
